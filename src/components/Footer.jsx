@@ -8,7 +8,7 @@ export default function Footer() {
       <div className={`container ${styles.inner}`}>
         <div className={styles.brand}>
           <span className={styles.brandName}>Mexico Residency Solutions</span>
-          <span className={styles.tagline}>Soluciones Integrales de Inmigracion</span>
+          <span className={styles.tagline}>Comprehensive Immigration Solutions</span>
           <span className={styles.years}>More than 20 years of experience</span>
         </div>
 
