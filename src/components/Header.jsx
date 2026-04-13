@@ -20,9 +20,8 @@ export default function Header() {
   return (
     <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
       <div className={`container ${styles.inner}`}>
-        <a href="#top" className={styles.brand}>
-          <span className={styles.brandMain}>Mexico Residency Solutions</span>
-          <span className={styles.brandSub}>Soluciones Integrales de Inmigracion</span>
+        <a href="#top" className={styles.brand} aria-label="Mexico Residency Solutions">
+          <img src="/ImiLogo.png" alt="Mexico Residency Solutions" className={styles.logo} />
         </a>
 
         <nav className={`${styles.nav} ${open ? styles.navOpen : ''}`}>
