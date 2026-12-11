@@ -7,22 +7,26 @@
 :root {
   --navy:      #12213a;
   --navy-dark: #0b1626;
+  --navy-mid:  #1a2f50;
   --gold:      #c9a227;
   --gold-light:#e8bf5a;
   --white:     #ffffff;
   --off-white: #f5f4f0;
   --gray-100:  #f0eeea;
+  --gray-200:  #e5e2db;
   --gray-400:  #9a9590;
   --gray-600:  #5c5852;
   --gray-800:  #2a2724;
   --font-serif: 'Cormorant Garamond', Georgia, serif;
   --font-sans:  'Inter', system-ui, sans-serif;
   --max-w:     1200px;
-  --section-gap: 5rem;
+  --section-gap: 6rem;
+  --header-h:  84px;
 }
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: calc(var(--header-h) - 1px);
 }
 
 body {
@@ -50,14 +54,135 @@ img {
   padding-inline: 1.5rem;
 }
 
+/* ---------- Shared type ---------- */
+
+.eyebrow {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.85rem;
+}
+
+/* Large serif heading with light/bold contrast: "Why choose <strong>us</strong>?" */
+.section-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--navy);
+}
+
+.section-title strong {
+  font-weight: 700;
+}
+
+.section-title--light {
+  color: var(--white);
+}
+
+.section-lead {
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--gray-600);
+  max-width: 640px;
+  margin-top: 1rem;
+}
+
+.section-head {
+  text-align: center;
+  margin-bottom: 3.5rem;
+}
+
+.section-head .section-lead {
+  margin-inline: auto;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: var(--gold);
+  color: var(--navy-dark);
+  padding: 0.95rem 1.9rem;
+  border: none;
+  border-radius: 3px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+}
+
+.btn svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.2s;
+}
+
+.btn:hover {
+  background: var(--gold-light);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(201, 162, 39, 0.28);
+}
+
+.btn:hover svg {
+  transform: translateX(3px);
+}
+
+.btn--navy {
+  background: var(--navy);
+  color: var(--white);
+}
+
+.btn--navy:hover {
+  background: var(--navy-mid);
+  box-shadow: 0 8px 24px rgba(12, 22, 42, 0.25);
+}
+
+/* ---------- Scroll reveal ---------- */
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
 @media (max-width: 768px) {
   :root {
-    --section-gap: 3.5rem;
+    --section-gap: 4rem;
+    --header-h: 72px;
   }
 }
 
 @media (max-width: 480px) {
   :root {
-    --section-gap: 2.75rem;
+    --section-gap: 3.25rem;
+  }
+
+  .section-head {
+    margin-bottom: 2.5rem;
   }
 }

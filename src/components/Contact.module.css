@@ -1,40 +1,21 @@
 .section {
   padding-block: var(--section-gap);
-  background: var(--gray-100);
+  background: var(--off-white);
 }
 
 .inner {
   display: grid;
-  grid-template-columns: 1fr 1.1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
   gap: 5rem;
   align-items: start;
 }
 
 /* --- Info side --- */
-.eyebrow {
-  display: inline-block;
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold);
-  margin-bottom: 0.75rem;
-}
-
-.heading {
-  font-family: var(--font-serif);
-  font-size: clamp(2rem, 4vw, 3rem);
-  font-weight: 700;
-  color: var(--navy);
-  line-height: 1.15;
-  margin-bottom: 1.25rem;
-}
-
 .body {
-  font-size: 0.95rem;
+  font-size: 0.97rem;
   color: var(--gray-600);
   line-height: 1.75;
-  margin-bottom: 2.5rem;
+  margin: 1.25rem 0 2.25rem;
 }
 
 .phoneList {
@@ -47,7 +28,8 @@
 .phoneItem {
   display: flex;
   align-items: center;
-  gap: 1rem;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
 }
 
 .phoneLang {
@@ -76,21 +58,107 @@
   color: var(--gold);
 }
 
+.waBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #1a8f4c;
+  background: rgba(37, 211, 102, 0.12);
+  padding: 0.25rem 0.6rem;
+  border-radius: 20px;
+  transition: background 0.2s;
+}
+
+.waBadge svg {
+  width: 13px;
+  height: 13px;
+}
+
+.waBadge:hover {
+  background: rgba(37, 211, 102, 0.22);
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+  margin-top: 2.5rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--gray-200);
+}
+
+.detail {
+  display: flex;
+  gap: 1rem;
+}
+
+.detail > div {
+  display: flex;
+  flex-direction: column;
+}
+
+.detailIcon {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  color: var(--gold);
+  margin-top: 0.15rem;
+}
+
+.detailLabel {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--navy);
+  margin-bottom: 0.2rem;
+}
+
+.detailText {
+  font-size: 0.92rem;
+  color: var(--gray-600);
+  line-height: 1.6;
+}
+
+.detailText strong {
+  font-weight: 600;
+  color: var(--gray-800);
+}
+
+.detailLink {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--navy);
+  transition: color 0.2s;
+}
+
+.detailLink:hover {
+  color: var(--gold);
+}
+
 /* --- Form side --- */
 .form {
   background: var(--white);
   padding: 2.5rem;
-  border-radius: 6px;
-  box-shadow: 0 4px 40px rgba(12, 22, 42, 0.08);
-  border: 1px solid #e5e2db;
+  border-radius: 4px;
+  box-shadow: 0 10px 50px rgba(12, 22, 42, 0.08);
+  border: 1px solid var(--gray-200);
+  border-top: 4px solid var(--gold);
 }
 
 .formTitle {
   font-family: var(--font-serif);
-  font-size: 1.4rem;
+  font-size: 1.75rem;
   font-weight: 700;
   color: var(--navy);
-  margin-bottom: 1.75rem;
+}
+
+.formNote {
+  font-size: 0.85rem;
+  color: var(--gray-400);
+  margin: 0.25rem 0 1.75rem;
 }
 
 .row {
@@ -107,9 +175,9 @@
 }
 
 .field label {
-  font-size: 0.78rem;
+  font-size: 0.74rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--gray-600);
 }
@@ -123,10 +191,20 @@
   background: var(--off-white);
   border: 1.5px solid #dddad5;
   border-radius: 3px;
-  padding: 0.65rem 0.9rem;
-  transition: border-color 0.2s, box-shadow 0.2s;
+  padding: 0.7rem 0.9rem;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
   outline: none;
   appearance: none;
+  width: 100%;
+  min-width: 0;
+}
+
+.field select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235c5852' stroke-width='2'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.8rem center;
+  background-size: 16px;
+  padding-right: 2.5rem;
 }
 
 .field input::placeholder,
@@ -137,6 +215,7 @@
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
+  background-color: var(--white);
   border-color: var(--gold);
   box-shadow: 0 0 0 3px rgba(201, 162, 39, 0.15);
 }
@@ -148,41 +227,138 @@
 .submit {
   width: 100%;
   margin-top: 0.5rem;
-  font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  background: var(--navy);
-  color: var(--white);
-  border: none;
-  padding: 1rem;
-  border-radius: 3px;
-  cursor: pointer;
-  transition: background 0.2s, transform 0.15s;
+  padding: 1.05rem;
 }
 
-.submit:hover {
-  background: var(--gold);
-  color: var(--navy-dark);
-  transform: translateY(-1px);
+.submit svg {
+  width: 18px;
+  height: 18px;
+}
+
+.submit:hover svg {
+  transform: none;
+}
+
+.sent {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: var(--gray-600);
+  text-align: center;
+}
+
+.sent a {
+  color: var(--navy);
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+/* --- Map strip --- */
+.mapStrip {
+  position: relative;
+  height: 420px;
+  background: var(--gray-100);
+}
+
+.mapStrip iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  filter: grayscale(0.35) contrast(1.05);
+}
+
+.mapCard {
+  position: absolute;
+  top: 50%;
+  right: max(1.5rem, calc((100% - var(--max-w)) / 2 + 1.5rem));
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  max-width: 300px;
+  padding: 1.75rem 1.85rem;
+  background: var(--navy);
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 0.9rem;
+  border-radius: 4px;
+  border-left: 4px solid var(--gold);
+  box-shadow: 0 16px 40px rgba(12, 22, 42, 0.3);
+}
+
+.mapCardLabel {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.35rem;
+}
+
+.mapCard strong {
+  font-family: var(--font-serif);
+  font-size: 1.35rem;
+  color: var(--white);
+  margin-bottom: 0.35rem;
+}
+
+.mapLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+
+.mapLink svg {
+  width: 14px;
+  height: 14px;
+  transition: transform 0.2s;
+}
+
+.mapLink:hover svg {
+  transform: translateX(3px);
 }
 
 @media (max-width: 900px) {
   .inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .mapStrip {
+    height: auto;
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .mapStrip iframe {
+    height: 300px;
+  }
+
+  .mapCard {
+    position: static;
+    transform: none;
+    max-width: none;
+    border-radius: 0;
+    box-shadow: none;
   }
 }
 
 @media (max-width: 600px) {
   .row {
     grid-template-columns: 1fr;
+    gap: 0;
   }
 }
 
 @media (max-width: 480px) {
   .form {
-    padding: 1.5rem 1.25rem;
+    padding: 1.75rem 1.25rem;
   }
 }

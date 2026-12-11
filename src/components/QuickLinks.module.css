@@ -1,0 +1,68 @@
+.band {
+  background: var(--navy-mid);
+  padding-block: 3.25rem;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+}
+
+.item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  text-align: center;
+}
+
+.circle {
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 2px solid var(--gold);
+  display: grid;
+  place-items: center;
+  color: var(--gold-light);
+  transition: background 0.25s, color 0.25s, transform 0.25s;
+}
+
+.circle svg {
+  width: 34px;
+  height: 34px;
+}
+
+.label {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.88);
+  transition: color 0.2s;
+}
+
+.item:hover .circle {
+  background: var(--gold);
+  color: var(--navy-dark);
+  transform: scale(1.06);
+}
+
+.item:hover .label {
+  color: var(--gold-light);
+}
+
+@media (max-width: 768px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    row-gap: 2.25rem;
+  }
+
+  .circle {
+    width: 76px;
+    height: 76px;
+  }
+
+  .circle svg {
+    width: 28px;
+    height: 28px;
+  }
+}

@@ -59,6 +59,16 @@ const residency = [
   {
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="2" y="7" width="20" height="14" rx="2" ry="2"/>
+        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
+      </svg>
+    ),
+    title: 'Work & Investor Residency',
+    desc: 'Moving for a job offer or investing in Mexico? We identify the right residency category for your situation and prepare your complete file.',
+  },
+  {
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
         <polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/>
         <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/>
       </svg>
@@ -107,9 +117,9 @@ const residency = [
   },
 ]
 
-function ServiceCard({ icon, title, desc }) {
+function ServiceCard({ icon, title, desc, index }) {
   return (
-    <article className={styles.card}>
+    <article className={styles.card} data-reveal style={{ '--reveal-delay': `${(index % 4) * 0.08}s` }}>
       <div className={styles.cardIcon} aria-hidden="true">{icon}</div>
       <h3 className={styles.cardTitle}>{title}</h3>
       <p className={styles.cardDesc}>{desc}</p>
@@ -117,51 +127,35 @@ function ServiceCard({ icon, title, desc }) {
   )
 }
 
-const stats = [
-  { value: '20+', label: 'Years of Experience' },
-  { value: '4',   label: 'Cities Covered' },
-  { value: '3',   label: 'Bilingual Lines' },
-  { value: '100%', label: 'Personalized Process' },
-]
-
 export default function Services() {
   return (
-    <>
-      <section id="services" className={styles.section}>
-        <div className="container">
-          <div className={styles.sectionHead}>
-            <p className={styles.eyebrow}>What We Do</p>
-            <h2 className={styles.heading}>Comprehensive Immigration Services</h2>
-            <p className={styles.lead}>
-              Mexico's immigration process is complex and unforgiving of mistakes.
-              We handle every step so you can focus on building your life here.
-            </p>
-          </div>
+    <section id="services" className={styles.section}>
+      <div className="container">
+        <div className="section-head" data-reveal>
+          <p className="eyebrow">What We Do</p>
+          <h2 className="section-title">
+            Comprehensive <strong>Immigration Services</strong>
+          </h2>
+          <p className="section-lead">
+            Residency applications — temporary, permanent, work and investor —
+            plus every procedure that comes with living legally in Mexico.
+          </p>
+        </div>
 
-          <div className={styles.groupLabel}>Advisory</div>
+        <div className={styles.group}>
+          <h3 className={styles.groupLabel}>Advisory</h3>
           <div className={styles.grid3}>
-            {advisory.map(s => <ServiceCard key={s.title} {...s} />)}
-          </div>
-
-          <div className={styles.groupLabel} style={{ marginTop: '3rem' }}>Residency &amp; Status</div>
-          <div className={styles.grid4}>
-            {residency.map(s => <ServiceCard key={s.title} {...s} />)}
+            {advisory.map((s, i) => <ServiceCard key={s.title} index={i} {...s} />)}
           </div>
         </div>
-      </section>
 
-      <div className={styles.statsStrip}>
-        <div className="container">
-          <ul className={styles.statsList} role="list">
-            {stats.map(s => (
-              <li key={s.label} className={styles.statItem}>
-                <span className={styles.statValue}>{s.value}</span>
-                <span className={styles.statLabel}>{s.label}</span>
-              </li>
-            ))}
-          </ul>
+        <div className={styles.group}>
+          <h3 className={styles.groupLabel}>Residency &amp; Status</h3>
+          <div className={styles.grid4}>
+            {residency.map((s, i) => <ServiceCard key={s.title} index={i} {...s} />)}
+          </div>
         </div>
       </div>
-    </>
+    </section>
   )
 }
